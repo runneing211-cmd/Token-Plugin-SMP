@@ -1,0 +1,257 @@
+# TokenSMP configuration
+
+# Passive abilities work while the token is in your inventory (INVENTORY)
+# or only while you hold it in either hand (HAND).
+passive-mode: INVENTORY
+
+# Can token explosions (Creeper Detonator, Ghast Fireball) break blocks?
+break-blocks: false
+
+effects:
+  particles: true
+  sounds: true
+
+first-join:
+  enabled: true
+
+recipes:
+  enabled: true
+  # Recipe is 8 of the token's ingredient around this item
+  center: NETHER_STAR
+
+# Set to true only if you installed a resource pack that defines
+# the item models tokensmp:zombie, tokensmp:creeper, ... (lowercase token id)
+resource-pack:
+  use-item-models: false
+
+rtp:
+  enabled: true
+  worlds:
+    - world
+  cooldown: 300
+  center-x: 0
+  center-z: 0
+  min-radius: 300
+  max-radius: 5000
+  max-attempts: 15
+  particles: true
+  # Blocked areas, format: "world,x1,z1,x2,z2"
+  blacklist:
+    - "world,-250,-250,250,250"
+
+messages:
+  prefix: "<dark_gray>[<aqua>TokenSMP</aqua>]</dark_gray> "
+  no-permission: "<red>You do not have permission."
+  player-only: "<red>Only players can use this."
+  player-not-found: "<red>Player not found."
+  unknown-token: "<red>Unknown token."
+  token-disabled: "<red>That token is disabled."
+  cooldown: "<red>{token} is on cooldown for {time}s."
+  used: "<green>You used <gold>{token}</gold>!"
+  no-target: "<red>No target in range."
+  first-join: "<green>You received a <gold>{token}</gold> Token!"
+  given: "<green>Gave {amount}x <gold>{token}</gold> to {player}."
+  removed: "<green>Removed {count} <gold>{token}</gold> token(s) from {player}."
+  set: "<green>Set {player}'s token to <gold>{token}</gold>."
+  reset: "<green>Removed all tokens from {player}."
+  cooldown-reset: "<green>Reset {token} cooldown for {player}."
+  reloaded: "<green>Config reloaded."
+  admin-selected: "<light_purple>Admin power: <gold>{token}"
+  rtp-disabled: "<red>RTP is disabled."
+  rtp-world: "<red>You cannot use /rtp in this world."
+  rtp-cooldown: "<red>Wait {time}s before using /rtp again."
+  rtp-searching: "<yellow>Searching for a safe spot..."
+  rtp-success: "<green>Teleported to {x}, {y}, {z}."
+  rtp-failed: "<red>Could not find a safe spot. Try again."
+
+# Per-token settings. name, rarity (COMMON, UNCOMMON, RARE, EPIC, LEGENDARY),
+# cooldown (seconds), ingredient (crafting), weight (first-join roll), passive/active text.
+# Optional: lore: ["extra line", ...]
+tokens:
+  ZOMBIE:
+    enabled: true
+    name: "Zombie"
+    rarity: COMMON
+    cooldown: 60
+    ingredient: ROTTEN_FLESH
+    weight: 5
+    passive: "Extra health"
+    active: "Undead Rage: Strength II and speed for 10s"
+  CREEPER:
+    enabled: true
+    name: "Creeper"
+    rarity: COMMON
+    cooldown: 60
+    ingredient: GUNPOWDER
+    weight: 5
+    passive: "Explosion immunity"
+    active: "Detonator: a huge blast around you"
+  ENDERMAN:
+    enabled: true
+    name: "Enderman"
+    rarity: UNCOMMON
+    cooldown: 20
+    ingredient: ENDER_PEARL
+    weight: 5
+    passive: "15% chance to dodge melee hits"
+    active: "Blink: teleport up to 15 blocks"
+  SKELETON:
+    enabled: true
+    name: "Skeleton"
+    rarity: COMMON
+    cooldown: 45
+    ingredient: BONE
+    weight: 5
+    passive: "Half damage from arrows"
+    active: "Arrow Barrage: fire 15 arrows at once"
+  SPIDER:
+    enabled: true
+    name: "Spider"
+    rarity: COMMON
+    cooldown: 40
+    ingredient: STRING
+    weight: 5
+    passive: "Jump Boost II"
+    active: "Web Trap: web and poison your target"
+  BLAZE:
+    enabled: true
+    name: "Blaze"
+    rarity: UNCOMMON
+    cooldown: 40
+    ingredient: BLAZE_ROD
+    weight: 5
+    passive: "Fire resistance"
+    active: "Inferno: burn everything within 7 blocks"
+  SLIME:
+    enabled: true
+    name: "Slime"
+    rarity: COMMON
+    cooldown: 30
+    ingredient: SLIME_BALL
+    weight: 5
+    passive: "No fall damage"
+    active: "Slime Slam: leap up and shove nearby enemies"
+  MAGMA_CUBE:
+    enabled: true
+    name: "Magma Cube"
+    rarity: UNCOMMON
+    cooldown: 35
+    ingredient: MAGMA_CREAM
+    weight: 5
+    passive: "Lava and fire immunity"
+    active: "Magma Wave: burn and blast back enemies"
+  WITCH:
+    enabled: true
+    name: "Witch"
+    rarity: UNCOMMON
+    cooldown: 45
+    ingredient: REDSTONE
+    weight: 5
+    passive: "Poison immunity"
+    active: "Hex: weaken, slow and poison nearby enemies"
+  PHANTOM:
+    enabled: true
+    name: "Phantom"
+    rarity: UNCOMMON
+    cooldown: 25
+    ingredient: PHANTOM_MEMBRANE
+    weight: 5
+    passive: "Slow falling"
+    active: "Glide Dash: launch forward and glide"
+  GUARDIAN:
+    enabled: true
+    name: "Guardian"
+    rarity: RARE
+    cooldown: 30
+    ingredient: PRISMARINE_SHARD
+    weight: 5
+    passive: "Water breathing"
+    active: "Laser Beam: hit the target you look at"
+  DROWNED:
+    enabled: true
+    name: "Drowned"
+    rarity: RARE
+    cooldown: 30
+    ingredient: COPPER_INGOT
+    weight: 5
+    passive: "Dolphin's grace"
+    active: "Tidal Wave: push enemies away and slow them"
+  WITHER_SKELETON:
+    enabled: true
+    name: "Wither Skeleton"
+    rarity: RARE
+    cooldown: 45
+    ingredient: COAL
+    weight: 5
+    passive: "Wither immunity"
+    active: "Wither Skulls: fire three skulls"
+  GHAST:
+    enabled: true
+    name: "Ghast"
+    rarity: RARE
+    cooldown: 30
+    ingredient: GHAST_TEAR
+    weight: 5
+    passive: "Fireball immunity"
+    active: "Fireball: launch an explosive fireball"
+  PIGLIN:
+    enabled: true
+    name: "Piglin"
+    rarity: UNCOMMON
+    cooldown: 60
+    ingredient: GOLD_INGOT
+    weight: 5
+    passive: "Haste"
+    active: "Gilded Guard: absorption hearts and speed"
+  HOGLIN:
+    enabled: true
+    name: "Hoglin"
+    rarity: RARE
+    cooldown: 25
+    ingredient: PORKCHOP
+    weight: 5
+    passive: "Resistance"
+    active: "Charge: dash forward ramming enemies"
+  SHULKER:
+    enabled: true
+    name: "Shulker"
+    rarity: EPIC
+    cooldown: 25
+    ingredient: SHULKER_SHELL
+    weight: 5
+    passive: "Levitation immunity"
+    active: "Shulker Bullets: homing bullets that levitate"
+  WARDEN:
+    enabled: true
+    name: "Warden"
+    rarity: LEGENDARY
+    cooldown: 60
+    ingredient: ECHO_SHARD
+    weight: 5
+    passive: "Night vision and darkness immunity"
+    active: "Sonic Boom: blast the target you look at"
+  ENDER_DRAGON:
+    enabled: true
+    name: "Ender Dragon"
+    rarity: LEGENDARY
+    cooldown: 60
+    ingredient: DRAGON_BREATH
+    weight: 5
+    passive: "No fall damage and regeneration"
+    active: "Dragon Breath: a lingering damaging cloud"
+  VEX:
+    enabled: true
+    name: "Vex"
+    rarity: EPIC
+    cooldown: 40
+    ingredient: GLOWSTONE_DUST
+    weight: 5
+    passive: "Speed"
+    active: "Phase Shift: turn invisible and sprint"
+  ADMIN:
+    enabled: true
+    name: "Admin"
+    rarity: LEGENDARY
+    cooldown: 0
+    passive: "Every passive at once"
+    active: "Right-click cycles the power, Shift + Right-click uses it, no cooldown"

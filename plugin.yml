@@ -1,0 +1,23 @@
+name: TokenSMP
+version: 2.0.0
+main: me.tokensmp.TokenSMP
+api-version: '26.3'
+description: 20 mob tokens, an admin token and RTP
+commands:
+  tokens:
+    description: Open the token menu or manage tokens
+    aliases: [token]
+    usage: /tokens [info|list|cooldown|help]
+  rtp:
+    description: Teleport to a random location
+    usage: /rtp
+permissions:
+  tokensmp.admin:
+    description: Give, remove and reset tokens
+    default: op
+  tokensmp.rtp:
+    description: Use /rtp
+    default: true
+  tokensmp.rtp.bypass:
+    description: Ignore the /rtp cooldown
+    default: op

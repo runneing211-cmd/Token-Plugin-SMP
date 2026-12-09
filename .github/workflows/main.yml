@@ -1,0 +1,26 @@
+name: Build jar
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Organize files into folders
+        run: |
+          mkdir -p src/main/java/me/tokensmp src/main/resources
+          mv -f *.java src/main/java/me/tokensmp/ || true
+          mv -f plugin.yml config.yml src/main/resources/ || true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.1.0'
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TokenSMP-jar
+          path: build/libs/*.jar
